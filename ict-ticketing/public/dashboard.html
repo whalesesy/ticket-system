@@ -1,0 +1,123 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard — ICT Ticketing</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">Company IT</a>
+      <div class="d-flex align-items-center gap-2">
+        <span id="hdrUser" class="me-3"></span>
+        <button id="btnLogout" class="btn btn-outline-secondary btn-sm">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <div class="row">
+      <aside class="col-md-3">
+        <div class="card p-3 mb-3">
+          <h6>Navigation</h6>
+          <div class="list-group list-group-flush">
+            <a class="list-group-item list-group-item-action active" id="nav-dashboard" href="#">Dashboard</a>
+            <a class="list-group-item list-group-item-action" id="nav-request" href="#">New Request</a>
+            <a class="list-group-item list-group-item-action" id="nav-myrequests" href="#">My Requests</a>
+            <a class="list-group-item list-group-item-action" id="nav-approvals" href="#">Approvals</a>
+            <a class="list-group-item list-group-item-action" id="nav-inventory" href="#">Inventory</a>
+            <a class="list-group-item list-group-item-action" id="nav-reports" href="#">Reports</a>
+            <a class="list-group-item list-group-item-action" id="nav-feedback" href="#">Feedback</a>
+          </div>
+        </div>
+      </aside>
+
+      <section class="col-md-9">
+        <div id="page-dashboard">
+          <div class="card p-3 mb-3">
+            <h5>Overview</h5>
+            <div class="row">
+              <div class="col-sm-3"><div class="p-3 border rounded">Pending <div id="stat-pending">0</div></div></div>
+              <div class="col-sm-3"><div class="p-3 border rounded">Approved <div id="stat-approved">0</div></div></div>
+              <div class="col-sm-3"><div class="p-3 border rounded">Issued <div id="stat-issued">0</div></div></div>
+              <div class="col-sm-3"><div class="p-3 border rounded">Available <div id="stat-available">0</div></div></div>
+            </div>
+          </div>
+
+          <div class="card p-3 mb-3">
+            <h5>Charts</h5>
+            <canvas id="chart-status"></canvas>
+          </div>
+        </div>
+
+        <div id="page-request" style="display:none">
+          <div class="card p-3 mb-3">
+            <h5>New device request</h5>
+            <form id="form-request">
+              <div class="mb-2"><label>Device Type</label>
+                <select id="req-device-type" class="form-select"><option>Laptop</option><option>Phone</option><option>Projector</option><option>Other</option></select>
+              </div>
+              <div class="mb-2"><label>Quantity</label><input id="req-quantity" value="1" type="number" min="1" class="form-control"></div>
+              <div class="mb-2"><label>Duration</label><input id="req-duration" class="form-control" placeholder="e.g. 1 week"></div>
+              <div class="mb-2"><label>Purpose</label><textarea id="req-purpose" class="form-control"></textarea></div>
+              <div class="mb-2 text-end"><button id="btnSubmitReq" class="btn btn-primary">Submit</button></div>
+            </form>
+          </div>
+        </div>
+
+        <div id="page-myrequests" style="display:none">
+          <div class="card p-3 mb-3">
+            <h5>My requests</h5>
+            <table class="table"><thead><tr><th>Code</th><th>Device</th><th>Qty</th><th>Purpose</th><th>Status</th></tr></thead><tbody id="tblMyRequests"></tbody></table>
+          </div>
+        </div>
+
+        <div id="page-approvals" style="display:none">
+          <div class="card p-3 mb-3">
+            <h5>Pending approvals</h5>
+            <table class="table"><thead><tr><th>Code</th><th>Requester</th><th>Device</th><th>Qty</th><th>Actions</th></tr></thead><tbody id="tblApprovals"></tbody></table>
+          </div>
+        </div>
+
+        <div id="page-inventory" style="display:none">
+          <div class="card p-3 mb-3">
+            <div class="d-flex justify-content-between">
+              <h5>Inventory</h5>
+              <div>
+                <button id="btnAddDevice" class="btn btn-sm btn-success">+ Add</button>
+                <div class="btn-group">
+                  <button id="stockInBtn" class="btn btn-sm btn-outline-primary">Stock In</button>
+                  <button id="stockOutBtn" class="btn btn-sm btn-outline-danger">Stock Out</button>
+                </div>
+                <button id="btnExportCSV" class="btn btn-sm btn-outline-secondary">Export CSV</button>
+              </div>
+            </div>
+
+            <table class="table mt-3"><thead><tr><th>Device ID</th><th>Type</th><th>Model</th><th>Qty</th><th>Status</th><th>Actions</th></tr></thead><tbody id="tblInventory"></tbody></table>
+          </div>
+        </div>
+
+        <div id="page-reports" style="display:none">
+          <div class="card p-3 mb-3">
+            <h5>Reports</h5>
+            <div class="d-flex gap-2"><button id="exportCSVReports" class="btn btn-primary">Download CSV</button><button id="exportPDFReports" class="btn btn-outline-primary">Download PDF</button></div>
+          </div>
+        </div>
+
+        <div id="page-feedback" style="display:none">
+          <div class="card p-3 mb-3">
+            <h5>Feedback</h5>
+            <form id="formFeedback"><div class="mb-2"><input id="fb-subject" placeholder="Subject" class="form-control"></div><div class="mb-2"><textarea id="fb-message" rows="4" class="form-control"></textarea></div><div class="text-end"><button class="btn btn-primary">Send</button></div></form>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
